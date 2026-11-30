@@ -27,8 +27,8 @@ check("slug は shodoshima-2026", ev["slug"] == EV)
 check("題名（full_title）は決まった文言どおり", ev["full_title"] == "小豆島へのフェリーと海の撮影旅", ev["full_title"])
 check("題字は伊豆大島と同じ型（短い題＋副題）で背表紙に収まる", ev["title"] == "小豆島" and ev["subtitle"] == "フェリーと海の撮影旅", f"{ev['title']} / {ev['subtitle']}")
 check("日付は 2026年11月7日", ev["dates_label"] == "2026年11月7日", ev["dates_label"])
-check("投稿締切は 2026-11-30 23:59:59 JST（event.json が正）", ev["submission_deadline"] == "2026-11-30T23:59:59+09:00", ev["submission_deadline"])
-check("締切ラベルは 11月30日（月）23:59", ev["submission_deadline_label"] == "11月30日（月）23:59", ev["submission_deadline_label"])
+check("投稿締切は 2026-12-31 23:59:59 JST（event.json が正）", ev["submission_deadline"] == "2026-12-31T23:59:59+09:00", ev["submission_deadline"])
+check("締切ラベルは 12月31日（木）23:59", ev["submission_deadline_label"] == "12月31日（木）23:59", ev["submission_deadline_label"])
 check("1人20枚まで", ev["max_photos_per_user"] == 20)
 check("受付はまだ開いていない（開始は社長の判断）", ev["submission_open"] is False)
 
@@ -149,7 +149,7 @@ try:
             check("仮画像が並ぶ", pg.locator(".tile").count() == len(photos), pg.locator("#count").inner_text())
             hero_src = pg.locator("#hero-img").get_attribute("src") or ""
             check("トップ写真が小豆島のものに差し替わる", hero_src.endswith(f"events/{EV}/hero.jpg"), hero_src)
-            check("受付は準備中・締切つきで表示", pg.locator("#status").inner_text() == "写真の受付は準備中です（締切 11月30日（月）23:59）", pg.locator("#status").inner_text())
+            check("受付は準備中・締切つきで表示", pg.locator("#status").inner_text() == "写真の受付は準備中です（締切 12月31日（木）23:59）", pg.locator("#status").inner_text())
             pg.goto(f"http://127.0.0.1:{ROOTPAGE}/"); pg.wait_for_timeout(800)
             check("既定（伊豆大島）も表示できる", "伊豆大島" in pg.title(), pg.title())
             hero_src = pg.locator("#hero-img").get_attribute("src") or ""
